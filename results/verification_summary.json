@@ -1,0 +1,36 @@
+{
+  "total_instances": 262,
+  "theorem_2_1": {
+    "n_instances": 72,
+    "max_christoffel_weight_err": 2.1871393585115584e-14,
+    "max_da_jacobian_err": 3.0545737050857724e-09,
+    "max_db_jacobian_err": 4.5155588521833545e-09,
+    "max_vandermonde_jacobi_rel_err": 5.805522246233321e-14,
+    "min_weighted_gap_ratio": 1.0334939405679633,
+    "min_weightfree_gap_ratio": 1.073277210559095
+  },
+  "theorem_3_1": {
+    "n_instances": 60,
+    "max_hankel_gram_err": 1.216071687792919e-11,
+    "max_christoffel_hankel_rel_err": 8.220979452744359e-12,
+    "max_sm_kernel_rel_err": 4.349417365835074e-11,
+    "max_sm_linear_jump_err": 1.1142198275138071e-11,
+    "max_sm_det_rel_err": 4.756465900569608e-12,
+    "min_cheb_cond_ratio": 3.0408728432273446
+  },
+  "theorem_4_1": {
+    "n_instances": 60,
+    "max_greens_res_err": 1.0755786382786238e-09,
+    "min_l1_pert_slack": 0.3190616082557638,
+    "min_l2_pert_slack": 0.025638784746311177,
+    "min_linf_dir_slack": 0.17307150571437552
+  },
+  "theorem_5_1": {
+    "n_instances": 70,
+    "max_toda_isospec_err": 1.5507595207964187e-12,
+    "max_toda_weight_err": 4.399536290833339e-13,
+    "max_toda_gini_action_rel_err": 2.814933617689083e-12,
+    "max_toda_kl_err": 2.2512453732970172e-05,
+    "min_toda_tail_slack": 0.008465938856327591
+  }
+}

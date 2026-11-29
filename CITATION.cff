@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or verification suite, please cite it as below."
+type: software
+title: "Exact Spectral-Gap, Christoffel-Hankel, and Toda-Action Geometry of Finite Jacobi Operators: Weight-Free Eigenvalue Separation Floors, Rank-1 Mass-Insertion Laws, and Initial-Weight-Invariant Gini Dispersion"
+version: "v1.0.0"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/lluiseriksson/jacobi-christoffel-toda-geometry"
+url: "https://airr.science/papers/ARR-2026-02R69HD13R8QE9PQ/"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+keywords:
+  - Jacobi matrix
+  - orthogonal polynomials
+  - Christoffel-Darboux kernel
+  - Hankel matrix conditioning
+  - finite Toda lattice
+  - spectral gap
