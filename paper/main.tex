@@ -43,7 +43,7 @@
 
 \begin{abstract}
 We establish four non-asymptotic spectral, moment-space, and dynamical theorems for finite real symmetric tridiagonal Jacobi operators $J_n \in \R^{n \times n}$ ($a_0, \dots, a_{n-1} \in \R$, $b_1, \dots, b_{n-1} > 0$), their orthonormal polynomials $\{p_k\}_{k=0}^{n-1}$, Hankel moment matrices $H_n$, Christoffel--Darboux kernels $K_n(x, y)$, and finite Toda lattice flows.
-First, from the exact Gauss--Christoffel weight identity $w_j = \lambda_n(x_j)$ and root-sensitivity Jacobians $\partial x_j / \partial a_k = w_j p_k(x_j)^2 > 0$, $\partial x_j / \partial b_k = 2 w_j p_{k-1}(x_j) p_k(x_j)$, we prove the exact Vandermonde--Jacobi determinant identity $\prod_{1 \le i < j \le n} (x_j - x_i)^2 \prod_{j=1}^n w_j = \prod_{k=1}^{n-1} b_k^{2(n-k)}$ and deduce a closed-form, weight-free lower bound on the minimum spectral gap $\Delta_{\min}(J_n) \ge n^{n/2} (\prod_{k=1}^{n-1} b_k^{n-k}) ((M - 1)/S_2)^{(M-1)/2}$ ($M = \binom{n}{2}$, $S_2 = n\tr(J_n^2) - (\tr J_n)^2$), expressed purely in terms of the Jacobi entries.
+First, from the exact Gauss--Christoffel weight identity $w_j = \lambda_n(x_j)$ and root-sensitivity Jacobians $\partial x_j / \partial a_k = w_j p_k(x_j)^2 \ge 0$, $\partial x_j / \partial b_k = 2 w_j p_{k-1}(x_j) p_k(x_j)$, we prove the exact Vandermonde--Jacobi determinant identity $\prod_{1 \le i < j \le n} (x_j - x_i)^2 \prod_{j=1}^n w_j = \prod_{k=1}^{n-1} b_k^{2(n-k)}$ and deduce a closed-form, weight-free lower bound on the minimum spectral gap $\Delta_{\min}(J_n) \ge n^{n/2} (\prod_{k=1}^{n-1} b_k^{n-k}) ((M - 1)/S_2)^{(M-1)/2}$ ($M = \binom{n}{2}$, $S_2 = n\tr(J_n^2) - (\tr J_n)^2$), expressed purely in terms of the Jacobi entries.
 Second, via the Hankel--Gram factorization $H_n = L_n^{-1} L_n^{-\top}$ and Sherman--Morrison rank-1 perturbation theory, we derive exact closed-form updates for the Christoffel--Darboux kernel and Christoffel function under Dirac point-mass insertion $\mu \mapsto \mu + c\delta_t$ ($c > 0$), proving global monotonicity $\lambda_n^{(\mu+c\delta_t)}(x) \ge \lambda_n^{(\mu)}(x)$, the exact additive jump $\lambda_n^{(\mu+c\delta_t)}(t) = \lambda_n^{(\mu)}(t) + c$ at the insertion site, and a universal measure-independent exponential condition-number floor $\kappa_2(H_n) \ge \|c_{T_{n-1}}\|_2^2 \ge 4^{n-2}$ for every probability measure supported on $[-1, 1]$.
 Third, we establish exact Stieltjes--Perron Green's function factorizations together with sharp $\ell_1$, $\ell_2$, and $\ell_\infty$ Jacobi parameter perturbation envelopes.
 Fourth, for the finite isospectral Toda flow $\dot J_n = [B(J_n), J_n]$, we prove that the sorting Lyapunov functional $\Psi(t) = -\sum_{k=0}^{n-1} k\,a_k(t)$ obeys $\dot\Psi(t) = 2\sum_{k=1}^{n-1} b_k(t)^2 > 0$, yielding the exact initial-weight-invariant total Toda off-diagonal action identity $\int_{-\infty}^{+\infty} 2\sum_{k=1}^{n-1} b_k(t)^2\,dt = \sum_{k=1}^n (2k - n - 1)\,x_k$ (the Gini spectral dispersion), paired with an exact Bregman--Kullback--Leibler integral identity $\KL(w(t_2) \| w(t_1)) = \int_{t_1}^{t_2} 4(s - t_1)\,b_1(s)^2\,ds$ and exponential sorting rate envelope.
@@ -76,10 +76,10 @@ so that $q_k^{(j)} = \sqrt{w_j}\, p_k(x_j)$ for all $0 \le k \le n-1$ and $1 \le
 K_n(x, y) := \sum_{k=0}^{n-1} p_k(x) p_k(y), \qquad
 \lambda_n(x) := \frac{1}{K_n(x, x)} = \left(\sum_{k=0}^{n-1} p_k(x)^2\right)^{-1}.
 \end{equation}
-More generally, for any positive Borel measure $\mu$ on $\R$ with finite moments $m_r = \int_\R x^r\,d\mu(x)$ ($0 \le r \le 2n-2$) and $|\supp(\mu)| \ge n$, the $n \times n$ \emph{Hankel moment matrix} $H_n = (m_{i+j})_{0 \le i, j \le n-1}$ is strictly positive definite~\cite{Szego1975,Simon2011}.
+More generally, for any positive Borel measure $\mu$ on $\R$ with finite moments $m_r = \int_\R x^r\,d\mu(x)$ ($0 \le r \le 2n-2$) and $|\supp(\mu)| \ge n$, the $n \times n$ \emph{Hankel moment matrix} $H_n^{(\mu)} = (m_{i+j})_{0 \le i, j \le n-1}$ is strictly positive definite, Gram--Schmidt orthogonalization of $\{1, x, \dots, x^{n-1}\}$ in $L^2(\mu)$ produces unique orthonormal polynomials $\{p_k^{(\mu)}\}_{k=0}^{n-1}$ with positive leading coefficients, and the corresponding Christoffel--Darboux kernel and Christoffel function are $K_n^{(\mu)}(x, y) := \sum_{k=0}^{n-1} p_k^{(\mu)}(x) p_k^{(\mu)}(y)$ and $\lambda_n^{(\mu)}(x) := K_n^{(\mu)}(x, x)^{-1}$~\cite{Szego1975,Simon2011}.
 
 \paragraph{Relation to prior work and scope.}
-Finite Jacobi matrices, orthogonal polynomials, Hankel conditioning, and the finite Toda lattice form classical pillars of analysis and integrable systems~\cite{Szego1975,Moser1975,Deift1999,Beckermann2000,GolubMeurant2010,Simon2011}. Classical Hankel conditioning analyses~\cite{Tyrtyshnikov1994,Beckermann2000} focus primarily on asymptotic growth rates for specific weight classes, while Moser's solution of the finite Toda lattice~\cite{Moser1975} characterizes asymptotic sorting via Weyl $m$-functions without isolating the closed-form total off-diagonal action or the exact exponential-family Bregman--KL integral identity. Here we provide four self-contained, completely non-asymptotic finite-dimensional theorems:
+Finite Jacobi matrices, orthogonal polynomials, Uvarov Dirac-mass perturbations~\cite{Uvarov1969}, Hankel conditioning~\cite{Tyrtyshnikov1994,Beckermann2000}, and the finite Toda lattice as a double-bracket gradient flow~\cite{Moser1975,Bloch1992,Deift1999} form classical pillars of analysis and integrable systems~\cite{Szego1975,GolubMeurant2010,Simon2011}. Classical Hankel conditioning analyses~\cite{Tyrtyshnikov1994,Beckermann2000} emphasize asymptotic growth rates, Uvarov~\cite{Uvarov1969} studies orthogonal polynomial modifications under point masses, and Bloch--Brockett--Ratiu~\cite{Bloch1992} interpret the Toda sorting potential $\Psi = -\tr(N J_n)$ as a Riemannian gradient flow. Here we unify four self-contained, non-asymptotic finite-dimensional theorems:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
 \item \textbf{Theorem~\ref{thm:jacobi-gap}} pairs the exact Jacobi root-sensitivity Jacobians with the exact Vandermonde--Jacobi determinant identity to obtain a closed-form, weight-free lower bound on the minimum eigenvalue gap $\Delta_{\min}(J_n)$ in terms of $(a_k, b_k)$ alone.
 \item \textbf{Theorem~\ref{thm:hankel-christoffel}} establishes the exact rank-1 Dirac mass-insertion Sherman--Morrison Christoffel update (yielding the exact additive jump $\lambda_n^{(\mu+c\delta_t)}(t) = \lambda_n^{(\mu)}(t) + c$) together with a universal, measure-independent exponential condition-number floor $\kappa_2(H_n) \ge \|c_{T_{n-1}}\|_2^2 \ge 4^{n-2}$ on $[-1, 1]$.
@@ -173,7 +173,7 @@ K_n^{(\nu)}(x, x) = K_n^{(\mu)}(x, x) \left(1 - \frac{c\,\lambda_n^{(\mu)}(x)\, 
 \]
 where the subtracted term is nonnegative (and strictly less than $1$ since $K_n^{(\mu)}(x, t)^2 \le K_n^{(\mu)}(x,x) K_n^{(\mu)}(t,t)$ by Cauchy--Schwarz) and vanishes iff $K_n^{(\mu)}(x,t) = 0$. Taking reciprocals gives~\eqref{eq:sm-lam}. Setting $x = t$ in~\eqref{eq:sm-kernel} yields $K_n^{(\nu)}(t, t) = K_n^{(\mu)}(t,t)/(1 + c K_n^{(\mu)}(t,t))$, whose reciprocal is $\lambda_n^{(\nu)}(t) = K_n^{(\mu)}(t,t)^{-1} + c = \lambda_n^{(\mu)}(t) + c$.
 
-\emph{Part (c).} Because $\mu([-1, 1]) = 1$, $(H_n^{(\mu)})_{00} = 1$, so $\lambda_{\max}(H_n^{(\mu)}) \ge e_1^\top H_n^{(\mu)} e_1 = 1$. On the other hand, testing the Rayleigh quotient of $H_n^{(\mu)}$ at $c_{T_{n-1}}$ and using $|T_{n-1}(x)| \le 1$ on $[-1, 1]$ gives
+\emph{Part (c).} Because $\mu([-1, 1]) = 1$, $(H_n^{(\mu)})_{00} = 1$, so with 0-based unit vector $e_0 = (1, 0, \dots, 0)^\top$, $\lambda_{\max}(H_n^{(\mu)}) \ge e_0^\top H_n^{(\mu)} e_0 = 1$. On the other hand, testing the Rayleigh quotient of $H_n^{(\mu)}$ at $c_{T_{n-1}}$ and using $|T_{n-1}(x)| \le 1$ on $[-1, 1]$ gives
 \[
 \lambda_{\min}\bigl(H_n^{(\mu)}\bigr) \le \frac{c_{T_{n-1}}^\top H_n^{(\mu)} c_{T_{n-1}}}{\|c_{T_{n-1}}\|_2^2} = \frac{\int_{-1}^1 T_{n-1}(x)^2\,d\mu(x)}{\|c_{T_{n-1}}\|_2^2} \le \frac{1}{\|c_{T_{n-1}}\|_2^2}.
 \]
@@ -335,7 +335,7 @@ Figure~\ref{fig:toda} illustrates Theorem~\ref{thm:toda-action} on a $5$-level s
 \section{Limitations and Reproducibility}
 
 \paragraph{Honest scope and limitations.}
-All results apply to finite unreduced real symmetric Jacobi matrices ($b_k > 0$) and positive Borel measures with finite moments. In Theorem~\ref{thm:jacobi-gap}(c), while the weight-free gap floor~\eqref{eq:gap-floor} is remarkably tight for small $n$ (within $7.3\%$ of $\Delta_{\min}$ on the tightest $n = 3$ draw), the AM--GM relaxation over $\binom{n}{2} - 1$ pairwise gaps becomes conservative at large $n$ when eigenvalues cluster nonuniformly. Similarly, Theorem~\ref{thm:hankel-christoffel}(c) establishes the exact universal floor $4^{n-2}$ on $[-1, 1]$, which is smaller than the optimal asymptotic base $(1 + \sqrt{2})^4 \approx 33.97$ for Szeg\H{o}-class measures~\cite{Beckermann2000} because it holds without any smoothness or regularity hypothesis on $\mu$. Extending Theorem~\ref{thm:toda-action}(b) to block-Jacobi (matrix orthogonal polynomial) Toda flows remains open.
+All results apply to finite unreduced real symmetric Jacobi matrices ($b_k > 0$) and positive Borel measures with finite moments. In Theorem~\ref{thm:jacobi-gap}(c), while the weight-free gap floor~\eqref{eq:gap-floor} is remarkably tight for small $n$ (within $7.3\%$ of $\Delta_{\min}$ on the tightest $n = 3$ draw), the AM--GM relaxation over $\binom{n}{2} - 1$ pairwise gaps becomes conservative at large $n$ when eigenvalues cluster nonuniformly. Similarly, Theorem~\ref{thm:hankel-christoffel}(c) establishes the universal non-asymptotic floor $\kappa_2(H_n^{(\mu)}) \ge \|c_{T_{n-1}}\|_2^2 \ge 4^{n-2}$ on $[-1, 1]$ without any smoothness or Szeg\H{o} regularity hypothesis on $\mu$; notably, while the simplified leading-coefficient corollary $4^{n-2}$ has base $4$, the full Chebyshev coefficient norm $\|c_{T_{n-1}}\|_2^2$ already achieves the optimal asymptotic exponential base $(1 + \sqrt{2})^2 \approx 5.83$ on $[-1, 1]$ established by Beckermann~\cite{Beckermann2000} (whereas the larger base $(1 + \sqrt{2})^4 \approx 33.97$ corresponds to measures supported on $[0, 1]$). Extending Theorem~\ref{thm:toda-action}(b) to block-Jacobi (matrix orthogonal polynomial) Toda flows remains open.
 
 \paragraph{Reproducibility.}
 All verification scripts, unit tests, figure generators, and JSON benchmark summaries are archived under the MIT license at \url{https://github.com/lluiseriksson/jacobi-christoffel-toda-geometry}. Running \texttt{pytest} reproduces all $262$ benchmark checks and both vector figures deterministically under seed \texttt{20261129}.
@@ -346,6 +346,11 @@ All verification scripts, unit tests, figure generators, and JSON benchmark summ
 B.~Beckermann,
 \emph{The condition number of real Vandermonde, Krylov and positive definite Hankel matrices},
 Numer.\ Math.\ \textbf{85} (2000), no.~4, 553--577.
+
+\bibitem{Bloch1992}
+A.~M.~Bloch, R.~W.~Brockett, and T.~S.~Ratiu,
+\emph{Completely integrable gradient flows},
+Comm.\ Math.\ Phys.\ \textbf{147} (1992), no.~1, 57--74.
 
 \bibitem{Deift1999}
 P.~Deift,
@@ -376,6 +381,11 @@ G.~Szeg\H{o},
 E.~E.~Tyrtyshnikov,
 \emph{How bad are Hankel matrices?},
 Numer.\ Math.\ \textbf{67} (1994), no.~2, 261--269.
+
+\bibitem{Uvarov1969}
+V.~B.~Uvarov,
+\emph{The connection between systems of polynomials that are orthogonal with respect to different distribution functions},
+USSR Comput.\ Math.\ Math.\ Phys.\ \textbf{9} (1969), no.~6, 25--36.
 
 \end{thebibliography}
 

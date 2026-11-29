@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this manuscript or verification suite, please cite it as below."
 type: software
 title: "Exact Spectral-Gap, Christoffel-Hankel, and Toda-Action Geometry of Finite Jacobi Operators: Weight-Free Eigenvalue Separation Floors, Rank-1 Mass-Insertion Laws, and Initial-Weight-Invariant Gini Dispersion"
-version: "v1.0.0"
+version: "v1.0.1"
 date-released: "2026-11-29"
 license: MIT
 repository-code: "https://github.com/lluiseriksson/jacobi-christoffel-toda-geometry"
